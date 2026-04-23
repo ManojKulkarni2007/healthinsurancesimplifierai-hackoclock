@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-primary: #0052cc;
+  --color-primary-dark: #0747a6;
+  --color-secondary: #00875a;
+  --color-danger: #de350b;
+  --color-warning: #ffab00;
+  --color-info: #00b8d9;
+  --color-surface: #ffffff;
+  --color-muted: #f4f5f7;
+  --color-border: #dfe1e6;
+  --color-text: #172b4d;
+  --color-text-light: #6b778c;
+
+  --font-sans: "Inter", system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  body {
+    @apply bg-muted text-text font-sans antialiased;
+    font-size: 18px; /* Increased base size for elderly accessibility */
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-primary;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.glass-card {
+  @apply bg-white/80 backdrop-blur-md border border-border shadow-lg rounded-2xl;
+}
+
+.btn-primary {
+  @apply bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-xl font-semibold transition-all active:scale-95 disabled:opacity-50;
+}
+
+.btn-outline {
+  @apply border-2 border-primary text-primary hover:bg-primary/5 px-6 py-3 rounded-xl font-semibold transition-all active:scale-95;
 }

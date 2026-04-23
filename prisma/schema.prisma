@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  image     String?
+  policies  Policy[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Policy {
+  id              String   @id @default(cuid())
+  insurer         String
+  planName        String
+  sumInsured      Float
+  rawText         String?
+  waitingPeriods  String?  // JSON string
+  exclusions      String?  // JSON string
+  vectorCollectionId String?
+  user            User     @relation(fields: [userId], references: [id])
+  userId          String
+  claims          Claim[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Claim {
+  id              String   @id @default(cuid())
+  reason          String
+  amount          Float?
+  status          String   @default("PENDING")
+  rejectionLetter String?
+  policy          Policy   @relation(fields: [policyId], references: [id])
+  policyId        String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
